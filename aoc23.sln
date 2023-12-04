@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "day1", "day1\day1.fsproj", "{98634AED-1525-4141-A4BD-F897F05EC67D}"
+EndProject
+Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "Vass.Stuff", "Vass.Stuff\Vass.Stuff.fsproj", "{5B696901-8B4D-4B3C-B0B4-6F3C95B17365}"
+EndProject
+Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "day2", "day2\day2.fsproj", "{2D22102D-31E1-468D-92B9-6E720AA6C8AF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{98634AED-1525-4141-A4BD-F897F05EC67D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{98634AED-1525-4141-A4BD-F897F05EC67D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{98634AED-1525-4141-A4BD-F897F05EC67D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{98634AED-1525-4141-A4BD-F897F05EC67D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5B696901-8B4D-4B3C-B0B4-6F3C95B17365}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5B696901-8B4D-4B3C-B0B4-6F3C95B17365}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5B696901-8B4D-4B3C-B0B4-6F3C95B17365}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5B696901-8B4D-4B3C-B0B4-6F3C95B17365}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2D22102D-31E1-468D-92B9-6E720AA6C8AF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2D22102D-31E1-468D-92B9-6E720AA6C8AF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2D22102D-31E1-468D-92B9-6E720AA6C8AF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2D22102D-31E1-468D-92B9-6E720AA6C8AF}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
