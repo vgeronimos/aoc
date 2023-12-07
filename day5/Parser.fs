@@ -5,7 +5,7 @@ open day5.Domain
 
 let seeds =
     combine (literal "seeds: ") (separatedSeq whitespace number64)
-    |> map (fun (_, numbers) -> numbers |> Seq.map Seed |> List.ofSeq |> List.sort)
+    |> map (fun (_, numbers) -> numbers |> Seq.map Seed |> List.ofSeq)
 
 let tokenType = literalMap (Map.ofList [
     "seed", TokenType.Seed
