@@ -98,7 +98,6 @@ module Parser =
             then Some (s, index + length)
             else None
 
-
     let number: int ParseFunc =
         fun (input, index) ->
             let n, count = input
