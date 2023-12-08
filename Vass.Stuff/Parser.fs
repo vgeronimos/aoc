@@ -5,29 +5,39 @@ open System
 type 'a ParseFunc = string * int -> ('a * int) option
 
 module Parser =
-    let parse<'a> (parser: 'a ParseFunc) input =
+    let parse (parser: 'a ParseFunc) input =
         match parser (input, 0) with
         | Some (result, _) -> Some result
         | None -> None
 
-    let map<'a, 'b> (mapper: 'a -> 'b) (parser: 'a ParseFunc): 'b ParseFunc =
+    let map (mapper: 'a -> 'b) (parser: 'a ParseFunc): 'b ParseFunc =
         fun (input, index) ->
             parser (input, index)
             |> Option.map (fun (output, index) -> (mapper output), index)
 
-    let oneOf<'a> (parsers: 'a ParseFunc seq): 'a ParseFunc =
+    let choose (chooser: 'a -> 'b option) (parser: 'a ParseFunc): 'b ParseFunc =
+        fun (input, index) ->
+            parser (input, index)
+            |> Option.bind (fun (output, index) -> (chooser output) |> Option.map (fun outputB -> outputB, index))
+
+    let filter (predicate: 'a -> bool) (parser: 'a ParseFunc): 'a ParseFunc =
+        fun (input, index) ->
+            parser (input, index)
+            |> Option.bind (fun (output, index) -> if (predicate output) then Some (output, index) else None)
+
+    let oneOf (parsers: 'a ParseFunc seq): 'a ParseFunc =
         fun (input, index) ->
             parsers
             |> Seq.choose (fun parser -> parser (input, index))
             |> Seq.tryHead
 
-    let optional<'a> parser: 'a option ParseFunc =
+    let optional parser: 'a option ParseFunc =
         oneOf [
             parser |> map Some
             fun (_, index) -> Some (None, index)
         ]
 
-    let seq<'a> (parser: 'a ParseFunc): 'a seq ParseFunc =
+    let seq (parser: 'a ParseFunc): 'a seq ParseFunc =
         fun (input, index) ->
             let rec getMatches index (acc: 'a seq) =
                 match parser (input, index) with
@@ -36,7 +46,12 @@ module Parser =
 
             getMatches index []
 
-    let combine<'a, 'b> (parserA: 'a ParseFunc) (parserB: 'b ParseFunc): ('a * 'b) ParseFunc =
+    let list (parser: 'a ParseFunc): 'a list ParseFunc = parser |> seq |> map List.ofSeq
+
+    let repeat count (parser: 'a ParseFunc) =
+        list parser |> filter (List.length >> ((=) count))
+
+    let combine (parserA: 'a ParseFunc) (parserB: 'b ParseFunc): ('a * 'b) ParseFunc =
         fun (input, index) ->
             match parserA (input, index) with
             | Some (a, index) ->
@@ -44,8 +59,7 @@ module Parser =
                 | Some (b, index) -> Some ((a, b), index)
                 | _ -> None
             | _ -> None
-
-    let combine3<'a, 'b, 'c> (parserA: 'a ParseFunc) (parserB: 'b ParseFunc) (parserC: 'c ParseFunc): ('a * 'b * 'c) ParseFunc =
+    let combine3 (parserA: 'a ParseFunc) (parserB: 'b ParseFunc) (parserC: 'c ParseFunc): ('a * 'b * 'c) ParseFunc =
         fun (input, index) ->
             match parserA (input, index) with
             | Some (a, index) ->
@@ -56,8 +70,7 @@ module Parser =
                     | _ -> None
                 | _ -> None
             | _ -> None
-
-    let combine4<'a, 'b, 'c, 'd> (parserA: 'a ParseFunc) (parserB: 'b ParseFunc) (parserC: 'c ParseFunc) (parserD: 'd ParseFunc): ('a * 'b * 'c * 'd) ParseFunc =
+    let combine4 (parserA: 'a ParseFunc) (parserB: 'b ParseFunc) (parserC: 'c ParseFunc) (parserD: 'd ParseFunc): ('a * 'b * 'c * 'd) ParseFunc =
         fun (input, index) ->
             match parserA (input, index) with
             | Some (a, index) ->
@@ -71,8 +84,7 @@ module Parser =
                     | _ -> None
                 | _ -> None
             | _ -> None
-
-    let combine5<'a, 'b, 'c, 'd, 'e> (parserA: 'a ParseFunc) (parserB: 'b ParseFunc) (parserC: 'c ParseFunc) (parserD: 'd ParseFunc) (parserE: 'e ParseFunc): ('a * 'b * 'c * 'd * 'e) ParseFunc =
+    let combine5 (parserA: 'a ParseFunc) (parserB: 'b ParseFunc) (parserC: 'c ParseFunc) (parserD: 'd ParseFunc) (parserE: 'e ParseFunc): ('a * 'b * 'c * 'd * 'e) ParseFunc =
         fun (input, index) ->
             match parserA (input, index) with
             | Some (a, index) ->
@@ -98,7 +110,13 @@ module Parser =
             then Some (s, index + length)
             else None
 
-    let number: int ParseFunc =
+    let character: char ParseFunc =
+        fun (input, index) ->
+            if index < input.Length
+            then Some (input.Chars(index), index + 1)
+            else None
+
+    let number32: int ParseFunc =
         fun (input, index) ->
             let n, count = input
                          |> Seq.skip index
@@ -108,7 +126,7 @@ module Parser =
             then None
             else Some (n, index + count)
 
-    let number64: int64 ParseFunc =
+    let number: int64 ParseFunc =
         fun (input, index) ->
             let n, count = input
                          |> Seq.skip index
@@ -118,7 +136,7 @@ module Parser =
             then None
             else Some (n, index + count)
 
-    let literalMap<'a> (inputMap: Map<string, 'a>): 'a ParseFunc =
+    let literalMap (inputMap: Map<string, 'a>): 'a ParseFunc =
         let parsers =
             inputMap
             |> Map.toSeq
@@ -127,9 +145,9 @@ module Parser =
         oneOf parsers
 
     let whitespace = seq (literal " ") |> map (fun _ -> ())
-    let newline = (literal "\n") |> map (fun _ -> ())
+    let newline = oneOf [(literal "\n"); (literal "\r\n")] |> map (fun _ -> ())
 
-    let separatedSeq<'a, 'sep> (separator: 'sep ParseFunc) (parser: 'a ParseFunc): 'a seq ParseFunc =
+    let separatedSeq (separator: 'sep ParseFunc) (parser: 'a ParseFunc): 'a seq ParseFunc =
         let separatorParser = (combine3 whitespace separator whitespace)
 
         fun (input, index) ->
@@ -142,3 +160,5 @@ module Parser =
                 | None -> Some (acc, index)
 
             getMatches ([], index)
+
+    let separatedList (separator: 'sep ParseFunc) (parser: 'a ParseFunc): 'a list ParseFunc = separatedSeq separator parser |> map List.ofSeq

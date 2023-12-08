@@ -4,7 +4,7 @@ open Vass.Stuff.Parser
 open day5.Domain
 
 let seeds =
-    combine (literal "seeds: ") (separatedSeq whitespace number64)
+    combine (literal "seeds: ") (separatedSeq whitespace number)
     |> map (fun (_, numbers) -> numbers |> Seq.map Seed |> List.ofSeq)
 
 let tokenType = literalMap (Map.ofList [
@@ -23,7 +23,7 @@ let resultMapHeader =
     |> map (fun (s,_,d,_) -> s, d)
 
 let resultMapEntry =
-    combine5 number64 whitespace number64 whitespace number64
+    combine5 number whitespace number whitespace number
     |> map (fun (dest, _, source, _, length) -> { destinationStart = dest; sourceStart = source; length = length })
 
 let resultMap =
