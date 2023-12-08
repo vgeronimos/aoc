@@ -4,17 +4,17 @@
 [<Measure>] type mm
 
 type Race = {
-    time: int<ms>
-    distance: int<mm>
+    time: int64<ms>
+    distance: int64<mm>
 }
 
 let distance raceTime holdTime =
-    let acceleration = 1<mm/ms/ms>
+    let acceleration = 1L<mm/ms/ms>
     let velocity = acceleration * holdTime
     velocity * (raceTime - holdTime)
 
 let fasterCombinations race =
-    [ 0 .. race.time * 1<1/ms> ]
-    |> List.map (((*) 1<ms>) >> distance race.time)
+    [ 0L .. race.time * 1L<1/ms> ]
+    |> List.map (((*) 1L<ms>) >> distance race.time)
     |> List.filter ((<) race.distance)
     |> List.length

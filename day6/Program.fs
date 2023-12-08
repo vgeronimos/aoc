@@ -14,3 +14,11 @@ let part1 =
     |> List.map fasterCombinations
     |> List.reduce (*)
 printfn $"Part 1 output: %A{part1}"
+
+let singleRace =
+    races
+    |> List.fold (fun (time, distance) race -> time + race.time.ToString(), distance + race.distance.ToString()) ("", "")
+    |> fun (time, distance) -> { time = int64(time) * 1L<ms>; distance = int64(distance) * 1L<mm> }
+
+let part2 = fasterCombinations singleRace
+printfn $"Part 2 output: %A{part2}"
