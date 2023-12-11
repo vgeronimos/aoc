@@ -1,6 +1,7 @@
 ﻿module day7.Domain
 
 type Card =
+    | Joker = 1
     | Two = 2
     | Three = 3
     | Four = 4
@@ -15,10 +16,7 @@ type Card =
     | King = 13
     | Ace = 14
 
-type Hand = {
-    cards: Card list
-    bid: int64
-}
+type Hand = { cards: Card list; bid: int64 }
 
 type HandType =
     | Crap
@@ -32,27 +30,52 @@ type HandType =
 let handType hand =
     let counts =
         hand.cards
-        |> List.fold (fun acc card ->
-            let count = (Map.tryFind card acc) |> Option.defaultValue 0
-            acc |> Map.add card (1 + count)) Map.empty
+        |> List.fold
+            (fun acc card ->
+                let count = (Map.tryFind card acc) |> Option.defaultValue 0
+                acc |> Map.add card (1 + count))
+            Map.empty
+
     counts
-    |> Map.fold (fun state _ count ->
-        match state, count with
-        | _, 5 -> FiveOfAKind
-        | FiveOfAKind, _ -> FiveOfAKind
-        | _, 4 -> FourOfAKind
-        | FourOfAKind, _ -> FourOfAKind
-        | OnePair, 3 -> FullHouse
-        | ThreeOfAKind, 2 -> FullHouse
-        | FullHouse, _ -> FullHouse
-        | _, 3 -> ThreeOfAKind
-        | OnePair, 2 -> TwoPair
-        | Crap, 2 -> OnePair
-        | x, _ -> x
-        ) Crap
+    |> Map.toList
+    |> List.sortByDescending fst
+    |> List.fold
+        (fun state (card, count) ->
+            match card, count, state with
+            | Card.Joker, 1, FourOfAKind -> FiveOfAKind
+            | Card.Joker, 2, ThreeOfAKind -> FiveOfAKind
+            | Card.Joker, 1, ThreeOfAKind -> FourOfAKind
+            | Card.Joker, 1, TwoPair -> FullHouse
+            | Card.Joker, 3, OnePair -> FiveOfAKind
+            | Card.Joker, 2, OnePair -> FourOfAKind
+            | Card.Joker, 1, OnePair -> ThreeOfAKind
+            | Card.Joker, 4, Crap -> FiveOfAKind
+            | Card.Joker, 3, Crap -> FourOfAKind
+            | Card.Joker, 2, Crap -> ThreeOfAKind
+            | Card.Joker, 1, Crap -> OnePair
+
+            | _, 5, _ -> FiveOfAKind
+            | _, _, FiveOfAKind -> FiveOfAKind
+
+            | _, 4, _ -> FourOfAKind
+            | _, _, FourOfAKind -> FourOfAKind
+
+            | _, 3, OnePair -> FullHouse
+            | _, 2, ThreeOfAKind -> FullHouse
+            | _, _, FullHouse -> FullHouse
+
+            | _, 3, _ -> ThreeOfAKind
+
+            | _, 2, OnePair -> TwoPair
+
+            | _, 2, Crap -> OnePair
+
+            | _, _, x -> x)
+        Crap
 
 let compareHandType a b =
-    let rank = function
+    let rank =
+        function
         | Crap -> 1
         | OnePair -> 2
         | TwoPair -> 3
@@ -65,15 +88,26 @@ let compareHandType a b =
 
 let bestOf a b =
     let comparison = compareHandType a b
-    if comparison < 0
-    then a
-    else b
+    if comparison < 0 then a else b
 
 let compareHand a b =
     let comparison = compareHandType (handType a) (handType b)
-    if comparison <> 0
-    then comparison
+
+    if comparison <> 0 then
+        comparison
     else
         (List.zip a.cards b.cards)
-        |> List.tryPick (fun (cardA, cardB) -> if cardA = cardB then None else Some (int(cardB) - int(cardA)))
+        |> List.tryPick (fun (cardA, cardB) ->
+            if cardA = cardB then
+                None
+            else
+                Some(int (cardB) - int (cardA)))
         |> Option.defaultValue 0
+
+let convertJacksToJokers hand =
+    { hand with
+        cards =
+            hand.cards
+            |> List.map (function
+                | Card.Jack -> Card.Joker
+                | x -> x) }
