@@ -130,8 +130,15 @@ module Parser =
         fun (input, index) ->
             let n, count = input
                          |> Seq.skip index
-                         |> Seq.takeWhile (fun x -> '0' <= x && x <= '9')
-                         |> Seq.fold (fun (acc, count) n -> (acc * 10L + int64(n - '0'), count + 1)) (int64(0), 0)
+                         |> Seq.indexed
+                         |> Seq.takeWhile (fun (i, x) -> (i = 0 && x = '-') || '0' <= x && x <= '9')
+                         |> Seq.map (snd >> Char.ToString)
+                         |> Seq.fold (+) ""
+                         |> (fun s ->
+                             let success, value = Int64.TryParse s
+                             match success, value with
+                             | true, number -> number, s.Length
+                             | false, _ -> 0, 0)
             if count = 0
             then None
             else Some (n, index + count)

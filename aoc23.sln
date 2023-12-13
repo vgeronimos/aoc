@@ -18,6 +18,8 @@ Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "day7", "day7\day7.fsproj", 
 EndProject
 Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "day8", "day8\day8.fsproj", "{BFB448F3-2226-4650-92A0-9772F3E0A2D0}"
 EndProject
+Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "day9", "day9\day9.fsproj", "{6DB685E4-E352-412C-BF8F-23512AD28604}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -60,5 +62,9 @@ Global
 		{BFB448F3-2226-4650-92A0-9772F3E0A2D0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BFB448F3-2226-4650-92A0-9772F3E0A2D0}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BFB448F3-2226-4650-92A0-9772F3E0A2D0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6DB685E4-E352-412C-BF8F-23512AD28604}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6DB685E4-E352-412C-BF8F-23512AD28604}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6DB685E4-E352-412C-BF8F-23512AD28604}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6DB685E4-E352-412C-BF8F-23512AD28604}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
