@@ -19,7 +19,7 @@ let loopingSeq input =
             yield! input
     }
 
-let followNodeMap nodeMap (start: NodeName) directions =
+let followNodeMap nodeMap directions (start: NodeName) =
     let nextNodeMapEntry currentNodeName nextDirection =
         nodeMap
         |> Map.find currentNodeName

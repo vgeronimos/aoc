@@ -12,7 +12,7 @@ let nodeName (input: string, index) =
     else
         let name = input.Substring(index, 3)
 
-        if (name |> Seq.forall Char.IsAsciiLetterUpper) then
+        if (name |> Seq.forall Char.IsAsciiLetterOrDigit) then
             Some(NodeName name, index + 3)
         else
             None

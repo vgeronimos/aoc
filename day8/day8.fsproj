@@ -9,8 +9,6 @@
         <Compile Include="Domain.fs" />
         <Compile Include="Parser.fs" />
         <Compile Include="Program.fs"/>
-        <Content Include="example1.txt" />
-        <Content Include="example2.txt" />
         <None Include="input.txt">
             <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </None>
@@ -18,6 +16,9 @@
             <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </None>
         <None Include="example2.txt">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Include="example3.txt">
             <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </None>
     </ItemGroup>
