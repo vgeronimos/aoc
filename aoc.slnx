@@ -1,0 +1,22 @@
+﻿<Solution>
+  <Folder Name="/aoc23/">
+    <Project Path="day10\day10.fsproj" Type="Classic F#" />
+    <Project Path="day13\day13.fsproj" Type="Classic F#" />
+    <Project Path="day1\day1.fsproj" Type="Classic F#" />
+    <Project Path="day2\day2.fsproj" Type="Classic F#" />
+    <Project Path="day3\day3.fsproj" Type="Classic F#" />
+    <Project Path="day4\day4.fsproj" Type="Classic F#" />
+    <Project Path="day5\day5.fsproj" Type="Classic F#" />
+    <Project Path="day6\day6.fsproj" Type="Classic F#" />
+    <Project Path="day7\day7.fsproj" Type="Classic F#" />
+    <Project Path="day8\day8.fsproj" Type="Classic F#" />
+    <Project Path="day9\day9.fsproj" Type="Classic F#" />
+  </Folder>
+  <Folder Name="/aoc24/">
+    <Project Path="aoc24.day1\aoc24.day1.fsproj" Type="Classic F#" />
+    <Project Path="aoc24.day2\aoc24.day2.fsproj" Type="Classic F#" />
+  </Folder>
+  <Folder Name="/_shared/">
+    <Project Path="Vass.Stuff\Vass.Stuff.fsproj" Type="Classic F#" />
+  </Folder>
+</Solution>

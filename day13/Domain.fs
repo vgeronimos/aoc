@@ -24,5 +24,5 @@ let findReflection (tileGrid: Tile grid) =
             let left, right = splitter tileGrid splitColumn
             let right' = revver right
             let width = min (lenner left) (lenner right)
-            
+
         )
