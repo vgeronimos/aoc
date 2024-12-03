@@ -1,7 +1,5 @@
 ﻿module aoc24.day2.Domain
 
-open System
-
 type Report = Report of int64 list
 
 type Direction =

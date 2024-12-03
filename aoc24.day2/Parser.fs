@@ -1,6 +1,5 @@
 ﻿module aoc24.day2.Parser
 
-open Vass.Stuff
 open Vass.Stuff.Parser
 open aoc24.day2.Domain
 
