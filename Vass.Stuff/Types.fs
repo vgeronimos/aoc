@@ -6,6 +6,11 @@ type Grid<'a>(data: 'a[,]) =
     member this.Item
         with get (a: int, b: int) = internalArray[a, b]
 
+    member this.TryGetCell(row: int, col: int) =
+        if row < 0 || col < 0 || row >= this.Rows || col >= this.Columns
+        then None
+        else Some this[row, col]
+
     member this.Rows = internalArray.GetLength(0)
     member this.Columns = internalArray.GetLength(1)
 

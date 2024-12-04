@@ -29,4 +29,8 @@ let fold (folder: 'State -> 'T -> 'State) (state: 'State) (grid: 'T grid) =
     List.allPairs [0..grid.Rows-1] [0..grid.Columns-1]
     |> List.fold (fun s (r,c) -> folder s grid[r, c]) state
 
+let foldi (folder: 'State -> 'T -> int * int -> 'State) (state: 'State) (grid: 'T grid) =
+    List.allPairs [0..grid.Rows-1] [0..grid.Columns-1]
+    |> List.fold (fun s (r,c) -> folder s grid[r, c] (r, c)) state
+
 let forall (predicate: 'a -> bool) = fold (fun s a -> s && (predicate a)) true
