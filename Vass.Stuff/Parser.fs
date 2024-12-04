@@ -1,6 +1,7 @@
 ﻿namespace Vass.Stuff
 
 open System
+open System.Text.RegularExpressions
 
 type 'a ParseFunc = string * int -> ('a * int) option
 
@@ -36,6 +37,24 @@ module Parser =
             parser |> map Some
             fun (_, index) -> Some (None, index)
         ]
+
+    let not parser: string ParseFunc =
+        fun (input, index) ->
+            let rec getUnmatches index length =
+                if (index + length) >= input.Length
+                then
+                    if length > 0
+                    then Some (input.Substring(index, length - 1), index + length)
+                    else None
+                else
+                    match parser (input, index + length) with
+                    | Some _ ->
+                        match length with
+                        | 0 -> None
+                        | _ -> Some (input.Substring(index, length), index + length)
+                    | None -> getUnmatches index (length + 1)
+
+            getUnmatches index 0
 
     let seq (parser: 'a ParseFunc): 'a seq ParseFunc =
         fun (input, index) ->
@@ -115,6 +134,16 @@ module Parser =
             if index < input.Length
             then Some (input.Chars(index), index + 1)
             else None
+
+    let stringMatching (pattern: string): string ParseFunc =
+        let r = Regex(pattern)
+        fun (input, index) ->
+            input
+            |> Seq.skip index
+            |> Seq.scan (fun acc c -> $"{acc}{c}") ""
+            |> Seq.takeWhile r.IsMatch
+            |> Seq.tryLast
+            |> Option.map (fun str -> str, index + str.Length)
 
     let number32: int ParseFunc =
         fun (input, index) ->
