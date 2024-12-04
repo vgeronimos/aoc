@@ -31,12 +31,14 @@ let perpendicularDirections = function
     | Down ->      [Left;    Right    ]
     | DownRight -> [UpRight; DownLeft ]
 
+let getLetter (wordSearch: WordSearch) (startRow, startCol) (rowOffset, colOffset) index =
+    let row = startRow + rowOffset * index
+    let col = startCol + colOffset * index
+    wordSearch.TryGetCell(row, col)
+
 let isXmas (wordSearch: WordSearch) (startRow, startCol) direction =
-    let rowOffset, colOffset = gridOffset direction
-    let getLetter index =
-        let row = startRow + rowOffset * index
-        let col = startCol + colOffset * index
-        wordSearch.TryGetCell(row, col)
+    let offsets = gridOffset direction
+    let getLetter = getLetter wordSearch (startRow, startCol) offsets
 
     let x = getLetter 0
     let m = getLetter 1
@@ -48,16 +50,13 @@ let isXmas (wordSearch: WordSearch) (startRow, startCol) direction =
     | _ -> false
 
 let isXOfMas (wordSearch: WordSearch) (startRow, startCol) direction =
-    let getLetter (rowOffset, colOffset) index =
-        let row = startRow + rowOffset * index
-        let col = startCol + colOffset * index
-        wordSearch.TryGetCell(row, col)
-
     let isMas direction =
         let offsets = gridOffset direction
-        let m = getLetter offsets -1
-        let a = getLetter offsets  0
-        let s = getLetter offsets  1
+        let getLetter = getLetter wordSearch (startRow, startCol) offsets
+
+        let m = getLetter -1
+        let a = getLetter  0
+        let s = getLetter  1
 
         match m, a, s with
         | Some M, Some A, Some S -> true
