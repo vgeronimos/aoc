@@ -73,17 +73,17 @@ let isMatch matcher directions (wordSearch: WordSearch) (startRow, startCol) =
 let part1 (wordSearch: WordSearch) =
     let directions = [UpLeft; Up; UpRight; Left; Right; DownLeft; Down; DownRight]
     wordSearch
-    |> Grid.foldi (fun state value (r,c) ->
-                   match value with
-                   | X -> isMatch isXmas directions wordSearch (r, c) |> List.length |> ((+) state)
-                   | _ -> state) 0
+    |> Grid.foldi (fun state _ (r,c) ->
+        isMatch isXmas directions wordSearch (r, c)
+        |> List.length
+        |> ((+) state)) 0
     |> Some
 
 let part2 (wordSearch: WordSearch) =
     let directions = [UpLeft; DownRight]
     wordSearch
-    |> Grid.foldi (fun state value (r,c) ->
-                   match value with
-                   | A -> isMatch isXOfMas directions wordSearch (r, c) |> List.length |> ((+) state)
-                   | _ -> state) 0
+    |> Grid.foldi (fun state _ (r,c) ->
+        isMatch isXOfMas directions wordSearch (r, c)
+        |> List.length
+        |> ((+) state)) 0
     |> Some
