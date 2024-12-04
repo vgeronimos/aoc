@@ -20,6 +20,8 @@ let twoParams = combine5 openBracket number comma number closeBracket |> map (fu
 
 let instruction = oneOf [
     combine (literal "mul") twoParams |> map (fun (_, p) -> Instruction (Mul p))
+    combine3 (literal "do") openBracket closeBracket |> map (fun _ -> Instruction Do)
+    combine3 (literal "don't") openBracket closeBracket |> map (fun _ -> Instruction Don't)
 ]
 let crap = instruction |> not |> map (fun _ -> Crap)
 
