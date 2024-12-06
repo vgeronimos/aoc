@@ -1,5 +1,6 @@
 ﻿namespace Vass.Stuff
 
+open System.Diagnostics
 open System.IO
 
 type SolveFunc<'a, 'b> = 'a -> 'b option
@@ -17,8 +18,13 @@ module Solver =
             | None -> raise (exn $"could not read %A{file}")
 
         let showResult (partNo: int) solver =
-            match solver parsedInput with
-            | Some x -> printfn $"Part {partNo} output: %A{x}"
+            let stopwatch = Stopwatch ()
+            stopwatch.Start()
+            let output = solver parsedInput
+            stopwatch.Stop()
+
+            match output with
+            | Some x -> printfn $"Part {partNo} output: %A{x} (in %A{stopwatch.Elapsed})"
             | None -> printfn $"Part {partNo} not implemented"
 
         showResult 1 part1Solver

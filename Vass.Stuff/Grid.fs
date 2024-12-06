@@ -25,12 +25,19 @@ let zip (a: 'a grid) (b: 'b grid): ('a * 'b) grid =
     let dst = Array2D.init rows cols (fun i j -> a[i, j], b[i, j])
     Grid dst
 
-let fold (folder: 'State -> 'T -> 'State) (state: 'State) (grid: 'T grid) =
+let fold (folder: 'State -> 'a -> 'State) (state: 'State) (grid: 'a grid) =
     List.allPairs [0..grid.Rows-1] [0..grid.Columns-1]
     |> List.fold (fun s (r,c) -> folder s grid[r, c]) state
 
-let foldi (folder: 'State -> 'T -> int * int -> 'State) (state: 'State) (grid: 'T grid) =
+let foldi (folder: 'State -> 'a -> int * int -> 'State) (state: 'State) (grid: 'a grid) =
     List.allPairs [0..grid.Rows-1] [0..grid.Columns-1]
     |> List.fold (fun s (r,c) -> folder s grid[r, c] (r, c)) state
 
 let forall (predicate: 'a -> bool) = fold (fun s a -> s && (predicate a)) true
+
+let change (row: int, col: int) value (grid: 'a grid) =
+    grid
+    |> transform (fun r c -> r, c) (fun _ _  src i j ->
+        if row = i && col = j
+        then value
+        else src[i, j])

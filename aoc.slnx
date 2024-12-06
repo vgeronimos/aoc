@@ -18,6 +18,7 @@
     <Project Path="aoc24.day3\aoc24.day3.fsproj" Type="Classic F#" />
     <Project Path="aoc24.day4\aoc24.day4.fsproj" Type="Classic F#" />
     <Project Path="aoc24.day5\aoc24.day5.fsproj" Type="Classic F#" />
+    <Project Path="aoc24.day6\aoc24.day6.fsproj" Type="Classic F#" />
   </Folder>
   <Folder Name="/_shared/">
     <Project Path="Vass.Stuff\Vass.Stuff.fsproj" Type="Classic F#" />
