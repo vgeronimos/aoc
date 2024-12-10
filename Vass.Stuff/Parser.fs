@@ -56,16 +56,18 @@ module Parser =
 
             getUnmatches index 0
 
-    let seq (parser: 'a ParseFunc): 'a seq ParseFunc =
+    let seq (parser: 'a ParseFunc): 'a list ParseFunc =
         fun (input, index) ->
-            let rec getMatches index (acc: 'a seq) =
-                match parser (input, index) with
-                | Some (a, index) -> getMatches index (Seq.append acc [a])
-                | None -> Some (acc, index)
+            let list = List.unfold (fun nextIndex ->
+                match parser (input, nextIndex) with
+                | Some (a, index') -> Some ((a, index'), index')
+                | None -> None) index
 
-            getMatches index []
+            match List.tryLast list with
+            | Some (_, index) -> Some ((list |> List.map fst), index)
+            | _ -> Some ([], index)
 
-    let list (parser: 'a ParseFunc): 'a list ParseFunc = parser |> seq |> map List.ofSeq
+    let list (parser: 'a ParseFunc): 'a list ParseFunc = parser |> seq
 
     let repeat count (parser: 'a ParseFunc) =
         list parser |> filter (List.length >> ((=) count))

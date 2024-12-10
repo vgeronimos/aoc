@@ -10,7 +10,7 @@ module Solver =
     let notDone _ = None
 
     let solve (inputParser: 'a ParseFunc) (part1Solver: SolveFunc<'a, 'b>) (part2Solver: SolveFunc<'a, 'c>) file =
-        printfn $"Solving file %s{file}..."
+        printfn $"Parsing file %s{file}..."
 
         let parsedInput =
             match (File.ReadAllText file |> Parser.parse inputParser) with
@@ -26,6 +26,8 @@ module Solver =
             match output with
             | Some x -> printfn $"Part {partNo} output: %A{x} (in %A{stopwatch.Elapsed})"
             | None -> printfn $"Part {partNo} not implemented"
+
+        printfn $"Solving file %s{file}..."
 
         showResult 1 part1Solver
         showResult 2 part2Solver
