@@ -13,6 +13,7 @@
     <Project Path="day9\day9.fsproj" Type="Classic F#" />
   </Folder>
   <Folder Name="/aoc24/">
+    <Project Path="aoc24.day10\aoc24.day10.fsproj" Type="Classic F#" />
     <Project Path="aoc24.day1\aoc24.day1.fsproj" Type="Classic F#" />
     <Project Path="aoc24.day2\aoc24.day2.fsproj" Type="Classic F#" />
     <Project Path="aoc24.day3\aoc24.day3.fsproj" Type="Classic F#" />
