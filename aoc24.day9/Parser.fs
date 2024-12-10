@@ -22,6 +22,7 @@ let disk =
                 then Empty
                 else File (int64 (i / 2))
 
-            { offset = i; length = d; blockType = item }))
+            { offset = i; length = d; blockType = item })
+        |> Array.ofList)
 
 let inputParser = combine disk newline |> map fst
