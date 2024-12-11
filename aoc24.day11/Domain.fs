@@ -30,7 +30,7 @@ let blinkAt = function
 let countAfterBlinkingAt times stones =
     let addCacheEntry stone resultCache =
         match resultCache |> Map.tryFind stone with
-        | Some cacheEntry -> resultCache
+        | Some _ -> resultCache
         | None ->
             let result = blinkAt stone
             let cacheEntry = {
@@ -71,7 +71,6 @@ let countAfterBlinkingAt times stones =
     |> Array.fold (fun (count, resultCache) stone ->
         let resultCache' =
             resultCache
-            |> addCacheEntry stone
             |> updateCacheEntryCounts times stone
 
         let cacheEntry = resultCache' |> Map.find stone
