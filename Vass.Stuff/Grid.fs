@@ -26,12 +26,12 @@ let zip (a: 'a grid) (b: 'b grid): ('a * 'b) grid =
     Grid dst
 
 let fold (folder: 'State -> 'a -> 'State) (state: 'State) (grid: 'a grid) =
-    List.allPairs [0..grid.Rows-1] [0..grid.Columns-1]
-    |> List.fold (fun s (r,c) -> folder s grid[r, c]) state
+    Seq.allPairs [0..grid.Rows-1] [0..grid.Columns-1]
+    |> Seq.fold (fun s (r,c) -> folder s grid[r, c]) state
 
 let foldi (folder: 'State -> 'a -> int * int -> 'State) (state: 'State) (grid: 'a grid) =
-    List.allPairs [0..grid.Rows-1] [0..grid.Columns-1]
-    |> List.fold (fun s (r,c) -> folder s grid[r, c] (r, c)) state
+    Seq.allPairs [0..grid.Rows-1] [0..grid.Columns-1]
+    |> Seq.fold (fun s (r,c) -> folder s grid[r, c] (r, c)) state
 
 let forall (predicate: 'a -> bool) = fold (fun s a -> s && (predicate a)) true
 

@@ -9,7 +9,7 @@ module Solver =
 
     let notDone _ = None
 
-    let solve (inputParser: 'a ParseFunc) (part1Solver: SolveFunc<'a, 'b>) (part2Solver: SolveFunc<'a, 'c>) file =
+    let solve (inputParser: 'a ParseFunc) (part1Solver: SolveFunc<'a, int64>) (part2Solver: SolveFunc<'a, int64>) file =
         printfn $"Parsing file %s{file}..."
 
         let parsedInput =
@@ -24,7 +24,7 @@ module Solver =
             stopwatch.Stop()
 
             match output with
-            | Some x -> printfn $"Part {partNo} output: %A{x} (in %A{stopwatch.Elapsed})"
+            | Some x -> printfn $"Part {partNo} output: %d{x} (in %A{stopwatch.Elapsed})"
             | None -> printfn $"Part {partNo} not implemented"
 
         printfn $"Solving file %s{file}..."
