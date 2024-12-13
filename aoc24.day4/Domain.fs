@@ -76,7 +76,8 @@ let part1 (wordSearch: WordSearch) =
     |> Grid.foldi (fun state _ (r,c) ->
         isMatch isXmas directions wordSearch (r, c)
         |> List.length
-        |> ((+) state)) 0
+        |> int64
+        |> ((+) state)) 0L
     |> Some
 
 let part2 (wordSearch: WordSearch) =
@@ -85,5 +86,6 @@ let part2 (wordSearch: WordSearch) =
     |> Grid.foldi (fun state _ (r,c) ->
         isMatch isXOfMas directions wordSearch (r, c)
         |> List.length
-        |> ((+) state)) 0
+        |> int64
+        |> ((+) state)) 0L
     |> Some

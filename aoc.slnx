@@ -16,6 +16,7 @@
     <Project Path="aoc24.day10\aoc24.day10.fsproj" Type="Classic F#" />
     <Project Path="aoc24.day11\aoc24.day11.fsproj" Type="Classic F#" />
     <Project Path="aoc24.day12\aoc24.day12.fsproj" Type="Classic F#" />
+    <Project Path="aoc24.day13\aoc24.day13.fsproj" Type="Classic F#" />
     <Project Path="aoc24.day1\aoc24.day1.fsproj" Type="Classic F#" />
     <Project Path="aoc24.day2\aoc24.day2.fsproj" Type="Classic F#" />
     <Project Path="aoc24.day3\aoc24.day3.fsproj" Type="Classic F#" />
