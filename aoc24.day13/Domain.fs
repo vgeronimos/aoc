@@ -36,11 +36,11 @@ let attempt machine b =
     then Some a1
     else None
 
+let aCost = 3L
+let bCost = 1L
+
 let minToWinNaive machine =
     let maxB = maxAttempts machine.Prize machine.B
-
-    let aCost = 3L
-    let bCost = 1L
 
     seq { for b in maxB .. -1L .. 0L -> b }
     |> Seq.tryPick (fun b ->
@@ -51,10 +51,24 @@ let minToWinNaive machine =
             Some cost
         )
 
+let minToWinSmrt machine =
+    let ax, ay = machine.A
+    let bx, by = machine.B
+    let px, py = machine.Prize
+
+    let an = (bx * py - by * px) / (ax * ay)
+    let bn = (px - ax * an) / bx
+
+    let px' = an * ax + bn * bx
+    let py' = an * ay + bn * by
+
+    if px = px' && py = py'
+    then Some (an * aCost + bn * bCost)
+    else None
 
 let part1 input =
     input
-    |> Seq.choose minToWinNaive
+    |> Seq.choose minToWinSmrt
     |> Seq.sum
     |> Some
 
