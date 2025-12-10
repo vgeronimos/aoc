@@ -33,6 +33,12 @@ let foldi (folder: 'State -> 'a -> int * int -> 'State) (state: 'State) (grid: '
     Seq.allPairs [0..grid.Rows-1] [0..grid.Columns-1]
     |> Seq.fold (fun s (r,c) -> folder s grid[r, c] (r, c)) state
 
+let map (mapping: 'a -> 'b) (grid: 'a grid) =
+    grid |> transform (fun r c -> r, c) (fun _ _ src i j -> mapping src[i, j])
+
+let mapi (mapping: int * int -> 'a -> 'b) (grid: 'a grid) =
+    grid |> transform (fun r c -> r, c) (fun _ _ src i j -> mapping (i, j) src[i, j])
+
 let forall (predicate: 'a -> bool) = fold (fun s a -> s && (predicate a)) true
 
 let change (row: int, col: int) value (grid: 'a grid) =
