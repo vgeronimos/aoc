@@ -29,12 +29,14 @@
   </Folder>
   <Folder Name="/aoc25/">
     <Project Path="aoc25.day1/aoc25.day1.fsproj" />
+    <Project Path="aoc25.day11/aoc25.day11.fsproj" />
     <Project Path="aoc25.day2/aoc25.day2.fsproj" />
     <Project Path="aoc25.day3/aoc25.day3.fsproj" />
     <Project Path="aoc25.day4/aoc25.day4.fsproj" />
     <Project Path="aoc25.day5/aoc25.day5.fsproj" />
     <Project Path="aoc25.day6/aoc25.day6.fsproj" />
     <Project Path="aoc25.day7/aoc25.day7.fsproj" />
+    <Project Path="aoc25.day8/aoc25.day8.fsproj" />
   </Folder>
   <Folder Name="/_shared/">
     <Project Path="Vass.Stuff\Vass.Stuff.fsproj" />
