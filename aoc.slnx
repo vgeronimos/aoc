@@ -38,6 +38,9 @@
     <Project Path="aoc25.day7/aoc25.day7.fsproj" />
     <Project Path="aoc25.day8/aoc25.day8.fsproj" />
   </Folder>
+  <Folder Name="/aoc26/">
+    <Project Path="aoc26.day1/aoc26.day1.fsproj" />
+  </Folder>
   <Folder Name="/_shared/">
     <Project Path="Vass.Stuff\Vass.Stuff.fsproj" />
   </Folder>
