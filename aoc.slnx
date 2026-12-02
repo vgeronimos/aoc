@@ -40,6 +40,7 @@
   </Folder>
   <Folder Name="/aoc26/">
     <Project Path="aoc26.day1/aoc26.day1.fsproj" />
+    <Project Path="aoc26.day2/aoc26.day2.fsproj" />
   </Folder>
   <Folder Name="/_shared/">
     <Project Path="Vass.Stuff\Vass.Stuff.fsproj" />
