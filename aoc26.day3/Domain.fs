@@ -66,16 +66,13 @@ let isTreeAngledSquare (input: Terrain grid) (row, col) (sizeA, sizeB) =
     let c = ((fst b) - sizeB), ((snd b) + sizeA)
     let d = ((fst c) - sizeA), ((snd c) - sizeB)
 
-    match input.TryGetCell a with
+    //debugSolver input (row,col) (sizeA, sizeB) a b c d
+    match input.TryGetCell b with
     | Some Tree ->
-        //debugSolver input (row,col) (sizeA, sizeB) a b c d
-        match input.TryGetCell b with
+        match input.TryGetCell c with
         | Some Tree ->
-            match input.TryGetCell c with
-            | Some Tree ->
-                match input.TryGetCell d with
-                | Some Tree -> 1L
-                | _ -> 0
+            match input.TryGetCell d with
+            | Some Tree -> 1L
             | _ -> 0
         | _ -> 0
     | _ -> 0
